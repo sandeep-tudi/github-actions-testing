@@ -1,0 +1,15 @@
+name: Pipeline smoke check
+on:
+    workfolw_dispatch:
+    push:
+        branches: [main]
+jobs:
+    check:
+        runs-on: self-hosted
+        steps:
+            - name: check runner environment
+              run: |
+               echo "Pipeline is alive"
+               whoami
+               pwd
+               ls -la
